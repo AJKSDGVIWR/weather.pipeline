@@ -1,0 +1,55 @@
+[2025-09-11T09:58:25.371+0000] {processor.py:186} INFO - Started process (PID=89) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T09:58:25.375+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T09:58:25.389+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.387+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T09:58:25.436+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T09:58:25.759+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.758+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.782+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.781+0000] {override.py:1900} INFO - Created Permission View: can edit on DAG:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.802+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.801+0000] {override.py:1900} INFO - Created Permission View: can read on DAG:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.822+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.822+0000] {override.py:1900} INFO - Created Permission View: menu access on DAG Run:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.841+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.840+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG Run:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.861+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.860+0000] {override.py:1900} INFO - Created Permission View: can create on DAG Run:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.878+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.877+0000] {override.py:1900} INFO - Created Permission View: can read on DAG Run:tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.880+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.880+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T09:58:25.916+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.915+0000] {dag.py:3262} INFO - Creating ORM DAG for tutorial_taskflow_api_virtualenv
+[2025-09-11T09:58:25.919+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:25.919+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T09:58:25.966+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 0.612 seconds
+[2025-09-11T10:01:33.130+0000] {processor.py:186} INFO - Started process (PID=67) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:01:33.134+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:01:33.142+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:33.141+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:01:33.177+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:01:33.507+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:33.506+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:01:33.538+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:33.537+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T10:01:33.594+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 0.480 seconds
+[2025-09-11T10:03:47.020+0000] {processor.py:186} INFO - Started process (PID=130) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:03:47.024+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:03:47.031+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:47.030+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:03:47.090+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:03:47.174+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:47.172+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:03:47.244+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:47.243+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T10:03:47.315+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 0.312 seconds
+[2025-09-11T10:10:45.180+0000] {processor.py:186} INFO - Started process (PID=193) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:10:47.253+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:10:48.032+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:10:47.996+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:10:48.322+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:11:49.126+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:11:48.412+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:12:17.741+0000] {processor.py:186} INFO - Started process (PID=250) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:12:17.750+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:12:17.755+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:17.754+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:12:17.823+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:12:18.547+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:18.535+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:12:18.730+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:18.719+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T10:12:19.230+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 1.512 seconds
+[2025-09-11T10:15:26.630+0000] {processor.py:186} INFO - Started process (PID=282) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:15:26.634+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:15:26.639+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:26.638+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:15:26.680+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:15:26.728+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:26.727+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:15:26.772+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:26.771+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T10:15:26.820+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 0.200 seconds
+[2025-09-11T10:28:12.268+0000] {processor.py:186} INFO - Started process (PID=344) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:28:12.270+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py for tasks to queue
+[2025-09-11T10:28:12.273+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:28:12.273+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:28:12.310+0000] {processor.py:925} INFO - DAG(s) 'tutorial_taskflow_api_virtualenv' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py
+[2025-09-11T10:28:12.344+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:28:12.344+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-09-11T10:28:12.373+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:28:12.372+0000] {dag.py:4180} INFO - Setting next_dagrun for tutorial_taskflow_api_virtualenv to None, run_after=None
+[2025-09-11T10:28:12.404+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/tutorial_taskflow_api_virtualenv.py took 0.145 seconds

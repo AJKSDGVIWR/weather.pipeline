@@ -1,0 +1,56 @@
+[2025-09-11T09:58:28.513+0000] {processor.py:186} INFO - Started process (PID=102) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T09:58:28.517+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py for tasks to queue
+[2025-09-11T09:58:28.524+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:28.523+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T09:58:28.550+0000] {processor.py:925} INFO - DAG(s) 'example_external_task_marker_parent', 'example_external_task_marker_child' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T09:58:28.918+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:28.917+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG:example_external_task_marker_parent
+[2025-09-11T09:58:28.960+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:28.959+0000] {override.py:1900} INFO - Created Permission View: can edit on DAG:example_external_task_marker_parent
+[2025-09-11T09:58:28.986+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:28.985+0000] {override.py:1900} INFO - Created Permission View: can read on DAG:example_external_task_marker_parent
+[2025-09-11T09:58:29.011+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.010+0000] {override.py:1900} INFO - Created Permission View: menu access on DAG Run:example_external_task_marker_parent
+[2025-09-11T09:58:29.052+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.051+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG Run:example_external_task_marker_parent
+[2025-09-11T09:58:29.085+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.084+0000] {override.py:1900} INFO - Created Permission View: can create on DAG Run:example_external_task_marker_parent
+[2025-09-11T09:58:29.121+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.120+0000] {override.py:1900} INFO - Created Permission View: can read on DAG Run:example_external_task_marker_parent
+[2025-09-11T09:58:29.176+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.174+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG:example_external_task_marker_child
+[2025-09-11T09:58:29.204+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.203+0000] {override.py:1900} INFO - Created Permission View: can edit on DAG:example_external_task_marker_child
+[2025-09-11T09:58:29.230+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.229+0000] {override.py:1900} INFO - Created Permission View: can read on DAG:example_external_task_marker_child
+[2025-09-11T09:58:29.257+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.257+0000] {override.py:1900} INFO - Created Permission View: menu access on DAG Run:example_external_task_marker_child
+[2025-09-11T09:58:29.282+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.281+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG Run:example_external_task_marker_child
+[2025-09-11T09:58:29.309+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.308+0000] {override.py:1900} INFO - Created Permission View: can create on DAG Run:example_external_task_marker_child
+[2025-09-11T09:58:29.328+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.327+0000] {override.py:1900} INFO - Created Permission View: can read on DAG Run:example_external_task_marker_child
+[2025-09-11T09:58:29.331+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.330+0000] {dag.py:3239} INFO - Sync 2 DAGs
+[2025-09-11T09:58:29.367+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.367+0000] {dag.py:3262} INFO - Creating ORM DAG for example_external_task_marker_parent
+[2025-09-11T09:58:29.371+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.370+0000] {dag.py:3262} INFO - Creating ORM DAG for example_external_task_marker_child
+[2025-09-11T09:58:29.378+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.377+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_child to None, run_after=None
+[2025-09-11T09:58:29.381+0000] {logging_mixin.py:190} INFO - [2025-09-11T09:58:29.381+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_parent to None, run_after=None
+[2025-09-11T09:58:29.432+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py took 0.938 seconds
+[2025-09-11T10:01:34.340+0000] {processor.py:186} INFO - Started process (PID=74) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:01:34.343+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py for tasks to queue
+[2025-09-11T10:01:34.352+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:34.351+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:01:34.379+0000] {processor.py:925} INFO - DAG(s) 'example_external_task_marker_child', 'example_external_task_marker_parent' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:01:34.449+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:34.448+0000] {dag.py:3239} INFO - Sync 2 DAGs
+[2025-09-11T10:01:34.483+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:34.483+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_child to None, run_after=None
+[2025-09-11T10:01:34.494+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:01:34.493+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_parent to None, run_after=None
+[2025-09-11T10:01:34.534+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py took 0.211 seconds
+[2025-09-11T10:03:48.942+0000] {processor.py:186} INFO - Started process (PID=137) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:03:48.949+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py for tasks to queue
+[2025-09-11T10:03:48.961+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:48.959+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:03:49.018+0000] {processor.py:925} INFO - DAG(s) 'example_external_task_marker_child', 'example_external_task_marker_parent' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:03:51.302+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:51.261+0000] {dag.py:3239} INFO - Sync 2 DAGs
+[2025-09-11T10:03:54.368+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:03:53.485+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_child to None, run_after=None
+[2025-09-11T10:04:10.174+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:04:10.058+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_parent to None, run_after=None
+[2025-09-11T10:05:25.626+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py took 96.705 seconds
+[2025-09-11T10:12:00.746+0000] {processor.py:186} INFO - Started process (PID=200) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:12:00.748+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py for tasks to queue
+[2025-09-11T10:12:00.753+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:00.752+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:12:00.775+0000] {processor.py:925} INFO - DAG(s) 'example_external_task_marker_child', 'example_external_task_marker_parent' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:12:01.383+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:01.383+0000] {dag.py:3239} INFO - Sync 2 DAGs
+[2025-09-11T10:12:01.421+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:01.421+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_child to None, run_after=None
+[2025-09-11T10:12:01.431+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:12:01.431+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_parent to None, run_after=None
+[2025-09-11T10:12:01.503+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py took 0.767 seconds
+[2025-09-11T10:15:23.163+0000] {processor.py:186} INFO - Started process (PID=263) to work on /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:15:23.165+0000] {processor.py:914} INFO - Processing file /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py for tasks to queue
+[2025-09-11T10:15:23.171+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:23.170+0000] {dagbag.py:588} INFO - Filling up the DagBag from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:15:23.197+0000] {processor.py:925} INFO - DAG(s) 'example_external_task_marker_child', 'example_external_task_marker_parent' retrieved from /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py
+[2025-09-11T10:15:23.259+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:23.259+0000] {dag.py:3239} INFO - Sync 2 DAGs
+[2025-09-11T10:15:23.303+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:23.303+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_child to None, run_after=None
+[2025-09-11T10:15:23.316+0000] {logging_mixin.py:190} INFO - [2025-09-11T10:15:23.315+0000] {dag.py:4180} INFO - Setting next_dagrun for example_external_task_marker_parent to None, run_after=None
+[2025-09-11T10:15:23.356+0000] {processor.py:208} INFO - Processing /home/airflow/.local/lib/python3.12/site-packages/airflow/example_dags/example_external_task_marker_dag.py took 0.206 seconds
