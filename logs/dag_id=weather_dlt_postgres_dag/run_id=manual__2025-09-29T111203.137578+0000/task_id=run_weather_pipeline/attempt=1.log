@@ -1,0 +1,78 @@
+[2025-09-29T11:12:05.451+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-09-29T11:12:03.137578+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-29T11:12:05.512+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-09-29T11:12:03.137578+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-29T11:12:05.573+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-09-29T11:12:03.137578+00:00 [queued]>
+[2025-09-29T11:12:05.583+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-09-29T11:12:03.137578+00:00 [queued]>
+[2025-09-29T11:12:05.584+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-29T11:12:05.600+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_pipeline> on 2025-09-29 11:12:03.137578+00:00
+[2025-09-29T11:12:05.605+0000] {standard_task_runner.py:57} INFO - Started process 187 to run task
+[2025-09-29T11:12:05.608+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_pipeline', 'manual__2025-09-29T11:12:03.137578+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpt9s51l7p']
+[2025-09-29T11:12:05.616+0000] {standard_task_runner.py:85} INFO - Job 7: Subtask run_weather_pipeline
+[2025-09-29T11:12:05.681+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-09-29T11:12:03.137578+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-29T11:12:05.692+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-09-29T11:12:03.137578+00:00 [running]> on host 9200cc9047c5
+[2025-09-29T11:12:05.815+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-29T11:12:03.137578+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-09-29T11:12:03.137578+00:00'
+[2025-09-29T11:12:06.248+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/providers/toml.py", line 205, in _read_toml_files
+    if (loaded_toml := self._read_toml_file(path)) is not None:
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/providers/toml.py", line 192, in _read_toml_file
+    return tomlkit.load(f)
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/api.py", line 69, in load
+    return parse(fp.read())
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/api.py", line 86, in parse
+    return Parser(string).parse()
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 154, in parse
+    key, value = self._parse_table()
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 1002, in _parse_table
+    item = self._parse_item()
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 238, in _parse_item
+    return self._parse_key_value(True)
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 311, in _parse_key_value
+    key = self._parse_key()
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 358, in _parse_key
+    return self._parse_quoted_key()
+  File "/home/airflow/.local/lib/python3.10/site-packages/tomlkit/parser.py", line 378, in _parse_quoted_key
+    raise self.parse_error(UnexpectedCharError, key_str._t.value)
+tomlkit.exceptions.UnexpectedCharError: Unexpected character: '"""' at line 94 col 21
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/pipelines/weather_pipeline.py", line 70, in run_weather_pipeline
+    pipeline = dlt.pipeline(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/inject.py", line 269, in _wrap
+    config = resolve_config(bound_args, accept_partial_=accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/inject.py", line 197, in resolve_config
+    return resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 78, in resolve_configuration
+    return _resolve_configuration(config, sections, (), explicit_value, accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 184, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 328, in _resolve_config_fields
+    current_value, field_traces = _resolve_config_field(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 395, in _resolve_config_field
+    value, traces = _resolve_single_value(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 490, in _resolve_single_value
+    providers_context = container[PluggableRunContext].providers
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/container.py", line 67, in __getitem__
+    item = spec()
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/specs/pluggable_run_context.py", line 97, in __init__
+    self.providers = ConfigProvidersContainer(self.context.initial_providers())
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/runtime/run_context.py", line 75, in initial_providers
+    SecretsTomlProvider(self.settings_dir, self.global_dir),
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/providers/toml.py", line 236, in __init__
+    super().__init__(SECRETS_TOML, True, SECRETS_TOML, [settings_dir, global_dir])
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/providers/toml.py", line 78, in __init__
+    self._config_toml = self._read_toml_files(name, file_name, self._toml_paths)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/providers/toml.py", line 222, in _read_toml_files
+    raise TomlProviderReadException(name, file_name, toml_paths, str(ex))
+dlt.common.configuration.providers.toml.TomlProviderReadException: A problem encountered when loading secrets.toml from paths ['./.dlt/secrets.toml', '/home/airflow/.dlt/secrets.toml']:
+Unexpected character: '"""' at line 94 col 21
+[2025-09-29T11:12:06.269+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_dlt_postgres_dag, task_id=run_weather_pipeline, execution_date=20250929T111203, start_date=20250929T111205, end_date=20250929T111206
+[2025-09-29T11:12:06.282+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 7 for task run_weather_pipeline (A problem encountered when loading secrets.toml from paths ['./.dlt/secrets.toml', '/home/airflow/.dlt/secrets.toml']:
+Unexpected character: '"""' at line 94 col 21; 187)
+[2025-09-29T11:12:06.324+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-29T11:12:06.348+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check

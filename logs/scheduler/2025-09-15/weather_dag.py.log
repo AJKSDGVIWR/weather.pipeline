@@ -125,3 +125,145 @@ Traceback (most recent call last):
 NameError: name 'BashOperator' is not defined
 [2025-09-15T09:59:39.006+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
 [2025-09-15T09:59:39.091+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.283 seconds
+[2025-09-15T11:00:57.673+0000] {processor.py:186} INFO - Started process (PID=61) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:00:57.676+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:00:57.683+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:00:57.682+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:00:57.761+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:00:57.753+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:00:57.763+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:00:57.804+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.149 seconds
+[2025-09-15T11:05:44.584+0000] {processor.py:186} INFO - Started process (PID=181) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:05:44.590+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:05:44.601+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:05:44.600+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:05:44.666+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:05:44.653+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:05:44.669+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:05:44.809+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.256 seconds
+[2025-09-15T11:08:21.610+0000] {processor.py:186} INFO - Started process (PID=241) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:08:21.613+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:08:21.618+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:08:21.617+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:08:21.639+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:08:21.633+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:08:21.640+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:08:21.670+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.068 seconds
+[2025-09-15T11:10:41.572+0000] {processor.py:186} INFO - Started process (PID=298) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:10:41.576+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:10:41.583+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:10:41.582+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:10:41.631+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:10:41.620+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:10:41.633+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:10:41.730+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.188 seconds
+[2025-09-15T11:13:25.147+0000] {processor.py:186} INFO - Started process (PID=361) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:13:25.150+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:13:25.156+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:13:25.156+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:13:25.194+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:13:25.181+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:13:25.197+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:13:25.301+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.194 seconds
+[2025-09-15T11:15:47.374+0000] {processor.py:186} INFO - Started process (PID=418) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:15:47.380+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:15:47.388+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:15:47.387+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:15:47.435+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:15:47.420+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:15:47.437+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:15:47.553+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.228 seconds
+[2025-09-15T11:18:09.081+0000] {processor.py:186} INFO - Started process (PID=475) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:18:09.086+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:18:09.092+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:18:09.091+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:18:09.134+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:18:09.125+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:18:09.137+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:18:09.253+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.201 seconds
+[2025-09-15T11:35:56.754+0000] {processor.py:186} INFO - Started process (PID=55) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:35:56.757+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T11:35:56.763+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:35:56.763+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:35:56.783+0000] {logging_mixin.py:190} INFO - [2025-09-15T11:35:56.776+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T11:35:56.784+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:35:56.819+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.075 seconds
+[2025-09-15T11:38:45.904+0000] {processor.py:186} INFO - Started process (PID=55) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T11:39:08.524+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T12:23:21.324+0000] {processor.py:186} INFO - Started process (PID=60) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:23:21.326+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T12:23:21.331+0000] {logging_mixin.py:190} INFO - [2025-09-15T12:23:21.330+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:23:21.344+0000] {logging_mixin.py:190} INFO - [2025-09-15T12:23:21.339+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T12:23:21.346+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:23:21.375+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.059 seconds
+[2025-09-15T12:25:53.081+0000] {processor.py:186} INFO - Started process (PID=124) to work on /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:25:53.083+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_dag.py for tasks to queue
+[2025-09-15T12:25:53.088+0000] {logging_mixin.py:190} INFO - [2025-09-15T12:25:53.087+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:25:53.102+0000] {logging_mixin.py:190} INFO - [2025-09-15T12:25:53.098+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_dag.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_dag.py", line 5, in <module>
+    from weather_pipeline import run_weather_pipeline
+ModuleNotFoundError: No module named 'weather_pipeline'
+[2025-09-15T12:25:53.105+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_dag.py
+[2025-09-15T12:25:53.137+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_dag.py took 0.075 seconds

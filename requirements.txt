@@ -1,0 +1,6 @@
+dlt
+pandas
+requests
+sqlalchemy
+pydantic<2.0
+psycopg2-binary

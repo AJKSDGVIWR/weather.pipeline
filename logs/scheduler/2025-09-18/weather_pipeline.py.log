@@ -1,0 +1,630 @@
+[2025-09-18T05:02:59.605+0000] {processor.py:157} INFO - Started process (PID=169) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:02:59.608+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:02:59.610+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:02:59.609+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:03:00.338+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:03:00.311+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:03:00.342+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:03:00.386+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.786 seconds
+[2025-09-18T05:03:30.902+0000] {processor.py:157} INFO - Started process (PID=179) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:03:30.905+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:03:30.911+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:03:30.906+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:03:32.329+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:03:32.241+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:03:32.337+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:03:32.415+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 1.531 seconds
+[2025-09-18T05:04:02.758+0000] {processor.py:157} INFO - Started process (PID=189) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:02.760+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:04:02.761+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:04:02.761+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:03.283+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:04:03.273+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:04:03.286+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:03.317+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.564 seconds
+[2025-09-18T05:04:33.671+0000] {processor.py:157} INFO - Started process (PID=199) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:33.673+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:04:33.676+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:04:33.675+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:34.053+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:04:34.044+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:04:34.056+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:04:34.096+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.429 seconds
+[2025-09-18T05:05:04.382+0000] {processor.py:157} INFO - Started process (PID=209) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:04.384+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:05:04.386+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:05:04.385+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:04.810+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:05:04.801+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:05:04.812+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:04.870+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.493 seconds
+[2025-09-18T05:05:35.155+0000] {processor.py:157} INFO - Started process (PID=219) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:35.157+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:05:35.160+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:05:35.159+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:35.506+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:05:35.500+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:05:35.509+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:05:35.549+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.404 seconds
+[2025-09-18T05:06:05.900+0000] {processor.py:157} INFO - Started process (PID=229) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:05.902+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:06:05.905+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:06:05.904+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:06.230+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:06:06.219+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:06:06.234+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:06.269+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.374 seconds
+[2025-09-18T05:06:36.378+0000] {processor.py:157} INFO - Started process (PID=239) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:36.380+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:06:36.383+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:06:36.382+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:36.768+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:06:36.762+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:06:36.771+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:06:36.825+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.452 seconds
+[2025-09-18T05:07:06.990+0000] {processor.py:157} INFO - Started process (PID=249) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:06.992+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:07:06.994+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:06.994+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:07.446+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:07.439+0000] {dagbag.py:346} ERROR - Failed to import: /opt/airflow/dags/weather_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/models/dagbag.py", line 342, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_pipeline.py", line 1, in <module>
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T05:07:07.450+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:07.486+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.501 seconds
+[2025-09-18T05:07:37.703+0000] {processor.py:157} INFO - Started process (PID=261) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:37.704+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:07:37.707+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:37.707+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:37.713+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:37.712+0000] {dagbag.py:323} INFO - File /opt/airflow/dags/weather_pipeline.py assumed to contain no DAGs. Skipping.
+[2025-09-18T05:07:37.713+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:37.748+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.049 seconds
+[2025-09-18T05:07:38.725+0000] {processor.py:157} INFO - Started process (PID=266) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:38.727+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:07:38.729+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:38.728+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:38.735+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:38.734+0000] {dagbag.py:323} INFO - File /opt/airflow/dags/weather_pipeline.py assumed to contain no DAGs. Skipping.
+[2025-09-18T05:07:38.736+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:38.764+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.043 seconds
+[2025-09-18T05:07:39.842+0000] {processor.py:157} INFO - Started process (PID=271) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:39.844+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-18T05:07:39.846+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:39.845+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:39.853+0000] {logging_mixin.py:154} INFO - [2025-09-18T05:07:39.852+0000] {dagbag.py:323} INFO - File /opt/airflow/dags/weather_pipeline.py assumed to contain no DAGs. Skipping.
+[2025-09-18T05:07:39.854+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-18T05:07:39.881+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.043 seconds

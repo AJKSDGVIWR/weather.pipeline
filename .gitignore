@@ -1,2 +1,3 @@
 # ignore destination credentials file
+.env
 .dlt

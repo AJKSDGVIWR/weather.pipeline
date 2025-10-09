@@ -1,0 +1,22 @@
+[2025-09-22T06:03:18.942+0000] {processor.py:157} INFO - Started process (PID=298) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:18.943+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-22T06:03:18.945+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:03:18.945+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:19.619+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:19.634+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.697 seconds
+[2025-09-22T06:03:49.939+0000] {processor.py:157} INFO - Started process (PID=310) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:49.942+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-22T06:03:49.943+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:03:49.943+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:50.785+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:03:50.800+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.864 seconds
+[2025-09-22T06:04:08.415+0000] {processor.py:157} INFO - Started process (PID=322) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:08.416+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-22T06:04:08.418+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:04:08.417+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:08.422+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:04:08.422+0000] {dagbag.py:323} INFO - File /opt/airflow/dags/weather_pipeline.py assumed to contain no DAGs. Skipping.
+[2025-09-22T06:04:08.423+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:08.439+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.027 seconds
+[2025-09-22T06:04:09.456+0000] {processor.py:157} INFO - Started process (PID=327) to work on /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:09.458+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/weather_pipeline.py for tasks to queue
+[2025-09-22T06:04:09.460+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:04:09.460+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:09.464+0000] {logging_mixin.py:154} INFO - [2025-09-22T06:04:09.464+0000] {dagbag.py:323} INFO - File /opt/airflow/dags/weather_pipeline.py assumed to contain no DAGs. Skipping.
+[2025-09-22T06:04:09.465+0000] {processor.py:841} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_pipeline.py
+[2025-09-22T06:04:09.479+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/weather_pipeline.py took 0.026 seconds

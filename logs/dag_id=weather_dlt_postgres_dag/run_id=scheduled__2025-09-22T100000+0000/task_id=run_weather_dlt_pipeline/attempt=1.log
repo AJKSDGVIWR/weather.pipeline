@@ -1,0 +1,1052 @@
+[2025-09-23T15:19:58.850+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:19:58.939+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:19:59.012+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:19:59.022+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:19:59.024+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-23T15:19:59.100+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_dlt_pipeline> on 2025-09-22 10:00:00+00:00
+[2025-09-23T15:19:59.113+0000] {standard_task_runner.py:57} INFO - Started process 174 to run task
+[2025-09-23T15:19:59.119+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_dlt_pipeline', 'scheduled__2025-09-22T10:00:00+00:00', '--job-id', '62', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpiwoq2qqb']
+[2025-09-23T15:19:59.126+0000] {standard_task_runner.py:85} INFO - Job 62: Subtask run_weather_dlt_pipeline
+[2025-09-23T15:19:59.207+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:19:59.219+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [running]> on host 39d88c4b24f1
+[2025-09-23T15:19:59.329+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_dlt_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-22T10:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-22T10:00:00+00:00'
+[2025-09-23T15:19:59.760+0000] {config_providers_context.py:156} WARNING - Airflow variable 'dlt_secrets_toml' was not found. This Airflow variable is a recommended place to hold the content of secrets.toml.If you do not use Airflow variables to hold dlt configuration or use variables with other names you can ignore this warning.
+[2025-09-23T15:20:05.042+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 779, in _sync_destination
+    remote_state = self._restore_state_from_destination()
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1585, in _restore_state_from_destination
+    with self._get_destination_clients(schema)[0] as job_client:
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1333, in _get_destination_clients
+    destination_client, staging_client = get_destination_clients(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/dataset/utils.py", line 85, in get_destination_clients
+    client = destination.client(schema, initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 179, in client
+    config = self.configuration(initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 166, in configuration
+    config = resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 75, in resolve_configuration
+    return _resolve_configuration(config, sections, (), explicit_value, accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 302, in _resolve_config_fields
+    current_value, traces = _resolve_config_field(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 415, in _resolve_config_field
+    value = _resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 329, in _resolve_config_fields
+    raise ConfigFieldMissingException(type(config).__name__, unresolved_fields)
+dlt.common.configuration.exceptions.ConfigFieldMissingException: Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_dag.py", line 23, in run_weather_pipeline
+    load_info = pipeline.run(weather_source())
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 706, in run
+    self._sync_destination(destination, staging, dataset_name)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 177, in _wrap
+    rv = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 874, in _sync_destination
+    raise PipelineStepFailed(self, "sync", None, ex, None) from ex
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/***/.dlt/secrets.toml
+	- /home/***/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/***/.dlt/config.toml
+	- /home/***/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+[2025-09-23T15:20:05.071+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_dlt_postgres_dag, task_id=run_weather_dlt_pipeline, execution_date=20250922T100000, start_date=20250923T151959, end_date=20250923T152005
+[2025-09-23T15:20:05.088+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 62 for task run_weather_dlt_pipeline (Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/***/.dlt/secrets.toml
+	- /home/***/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/***/.dlt/config.toml
+	- /home/***/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+; 174)
+[2025-09-23T15:20:05.105+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-23T15:20:05.125+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-09-23T15:39:11.843+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:39:11.915+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:39:11.985+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:39:11.996+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:39:11.997+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-23T15:39:12.015+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_dlt_pipeline> on 2025-09-22 10:00:00+00:00
+[2025-09-23T15:39:12.024+0000] {standard_task_runner.py:57} INFO - Started process 207 to run task
+[2025-09-23T15:39:12.028+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_dlt_pipeline', 'scheduled__2025-09-22T10:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpg2w6mzkg']
+[2025-09-23T15:39:12.036+0000] {standard_task_runner.py:85} INFO - Job 3: Subtask run_weather_dlt_pipeline
+[2025-09-23T15:39:12.140+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:39:12.155+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [running]> on host 24cf1ab88345
+[2025-09-23T15:39:12.275+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_dlt_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-22T10:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-22T10:00:00+00:00'
+[2025-09-23T15:39:12.647+0000] {config_providers_context.py:156} WARNING - Airflow variable 'dlt_secrets_toml' was not found. This Airflow variable is a recommended place to hold the content of secrets.toml.If you do not use Airflow variables to hold dlt configuration or use variables with other names you can ignore this warning.
+[2025-09-23T15:39:17.521+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 779, in _sync_destination
+    remote_state = self._restore_state_from_destination()
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1585, in _restore_state_from_destination
+    with self._get_destination_clients(schema)[0] as job_client:
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1333, in _get_destination_clients
+    destination_client, staging_client = get_destination_clients(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/dataset/utils.py", line 85, in get_destination_clients
+    client = destination.client(schema, initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 179, in client
+    config = self.configuration(initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 166, in configuration
+    config = resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 75, in resolve_configuration
+    return _resolve_configuration(config, sections, (), explicit_value, accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 302, in _resolve_config_fields
+    current_value, traces = _resolve_config_field(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 415, in _resolve_config_field
+    value = _resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 329, in _resolve_config_fields
+    raise ConfigFieldMissingException(type(config).__name__, unresolved_fields)
+dlt.common.configuration.exceptions.ConfigFieldMissingException: Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_dag.py", line 23, in run_weather_pipeline
+    load_info = pipeline.run(weather_source())
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 706, in run
+    self._sync_destination(destination, staging, dataset_name)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 177, in _wrap
+    rv = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 874, in _sync_destination
+    raise PipelineStepFailed(self, "sync", None, ex, None) from ex
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+[2025-09-23T15:39:17.542+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_dlt_postgres_dag, task_id=run_weather_dlt_pipeline, execution_date=20250922T100000, start_date=20250923T153911, end_date=20250923T153917
+[2025-09-23T15:39:17.558+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 3 for task run_weather_dlt_pipeline (Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+; 207)
+[2025-09-23T15:39:17.596+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-23T15:39:17.615+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-09-23T15:57:12.229+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:57:12.282+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:57:12.334+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:57:12.343+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T15:57:12.344+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-23T15:57:12.355+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_dlt_pipeline> on 2025-09-22 10:00:00+00:00
+[2025-09-23T15:57:12.361+0000] {standard_task_runner.py:57} INFO - Started process 193 to run task
+[2025-09-23T15:57:12.363+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_dlt_pipeline', 'scheduled__2025-09-22T10:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpp0_dtzuh']
+[2025-09-23T15:57:12.367+0000] {standard_task_runner.py:85} INFO - Job 3: Subtask run_weather_dlt_pipeline
+[2025-09-23T15:57:12.423+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T15:57:12.436+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [running]> on host 1b02519bea32
+[2025-09-23T15:57:12.534+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_dlt_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-22T10:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-22T10:00:00+00:00'
+[2025-09-23T15:57:12.915+0000] {config_providers_context.py:156} WARNING - Airflow variable 'dlt_secrets_toml' was not found. This Airflow variable is a recommended place to hold the content of secrets.toml.If you do not use Airflow variables to hold dlt configuration or use variables with other names you can ignore this warning.
+[2025-09-23T15:57:17.975+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 779, in _sync_destination
+    remote_state = self._restore_state_from_destination()
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1585, in _restore_state_from_destination
+    with self._get_destination_clients(schema)[0] as job_client:
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1333, in _get_destination_clients
+    destination_client, staging_client = get_destination_clients(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/dataset/utils.py", line 85, in get_destination_clients
+    client = destination.client(schema, initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 179, in client
+    config = self.configuration(initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 166, in configuration
+    config = resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 75, in resolve_configuration
+    return _resolve_configuration(config, sections, (), explicit_value, accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 302, in _resolve_config_fields
+    current_value, traces = _resolve_config_field(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 415, in _resolve_config_field
+    value = _resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 329, in _resolve_config_fields
+    raise ConfigFieldMissingException(type(config).__name__, unresolved_fields)
+dlt.common.configuration.exceptions.ConfigFieldMissingException: Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_dag.py", line 23, in run_weather_pipeline
+    load_info = pipeline.run(weather_source())
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 706, in run
+    self._sync_destination(destination, staging, dataset_name)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 177, in _wrap
+    rv = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 874, in _sync_destination
+    raise PipelineStepFailed(self, "sync", None, ex, None) from ex
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+[2025-09-23T15:57:17.990+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_dlt_postgres_dag, task_id=run_weather_dlt_pipeline, execution_date=20250922T100000, start_date=20250923T155712, end_date=20250923T155717
+[2025-09-23T15:57:18.004+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 3 for task run_weather_dlt_pipeline (Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+; 193)
+[2025-09-23T15:57:18.039+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-23T15:57:18.061+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-09-23T16:29:12.441+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T16:29:12.492+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T16:29:12.540+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T16:29:12.550+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [queued]>
+[2025-09-23T16:29:12.550+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-23T16:29:12.565+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_dlt_pipeline> on 2025-09-22 10:00:00+00:00
+[2025-09-23T16:29:12.571+0000] {standard_task_runner.py:57} INFO - Started process 181 to run task
+[2025-09-23T16:29:12.575+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_dlt_pipeline', 'scheduled__2025-09-22T10:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpot9m7bnb']
+[2025-09-23T16:29:12.581+0000] {standard_task_runner.py:85} INFO - Job 5: Subtask run_weather_dlt_pipeline
+[2025-09-23T16:29:12.644+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=scheduled__2025-09-22T10:00:00+00:00/task_id=run_weather_dlt_pipeline permission to 509
+[2025-09-23T16:29:12.658+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_dlt_pipeline scheduled__2025-09-22T10:00:00+00:00 [running]> on host 98baf952f676
+[2025-09-23T16:29:12.758+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_dlt_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-22T10:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-22T10:00:00+00:00'
+[2025-09-23T16:29:13.431+0000] {config_providers_context.py:156} WARNING - Airflow variable 'dlt_secrets_toml' was not found. This Airflow variable is a recommended place to hold the content of secrets.toml.If you do not use Airflow variables to hold dlt configuration or use variables with other names you can ignore this warning.
+[2025-09-23T16:29:19.139+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 779, in _sync_destination
+    remote_state = self._restore_state_from_destination()
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1585, in _restore_state_from_destination
+    with self._get_destination_clients(schema)[0] as job_client:
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 1333, in _get_destination_clients
+    destination_client, staging_client = get_destination_clients(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/dataset/utils.py", line 85, in get_destination_clients
+    client = destination.client(schema, initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 179, in client
+    config = self.configuration(initial_config)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/destination/reference.py", line 166, in configuration
+    config = resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 75, in resolve_configuration
+    return _resolve_configuration(config, sections, (), explicit_value, accept_partial)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 302, in _resolve_config_fields
+    current_value, traces = _resolve_config_field(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 415, in _resolve_config_field
+    value = _resolve_configuration(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 181, in _resolve_configuration
+    _resolve_config_fields(
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/configuration/resolve.py", line 329, in _resolve_config_fields
+    raise ConfigFieldMissingException(type(config).__name__, unresolved_fields)
+dlt.common.configuration.exceptions.ConfigFieldMissingException: Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_dag.py", line 23, in run_weather_pipeline
+    load_info = pipeline.run(weather_source())
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 706, in run
+    self._sync_destination(destination, staging, dataset_name)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 177, in _wrap
+    rv = f(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/pipeline/pipeline.py", line 874, in _sync_destination
+    raise PipelineStepFailed(self, "sync", None, ex, None) from ex
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+
+[2025-09-23T16:29:19.165+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_dlt_postgres_dag, task_id=run_weather_dlt_pipeline, execution_date=20250922T100000, start_date=20250923T162912, end_date=20250923T162919
+[2025-09-23T16:29:19.185+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 5 for task run_weather_dlt_pipeline (Pipeline execution failed at `step=sync` with exception:
+
+<class 'dlt.common.configuration.exceptions.ConfigFieldMissingException'>
+Missing fields in configuration: ['database', 'password', 'username', 'host'] PostgresCredentials
+	for field `database` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.database)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.database)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__DATABASE)
+		(Environment Variables, DESTINATION__CREDENTIALS__DATABASE)
+		(Environment Variables, CREDENTIALS__DATABASE)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.database)
+		(Airflow Secrets TOML Provider, destination.credentials.database)
+		(Airflow Secrets TOML Provider, credentials.database)
+	for field `password` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.password)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.password)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__PASSWORD)
+		(Environment Variables, DESTINATION__CREDENTIALS__PASSWORD)
+		(Environment Variables, CREDENTIALS__PASSWORD)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.password)
+		(Airflow Secrets TOML Provider, destination.credentials.password)
+		(Airflow Secrets TOML Provider, credentials.password)
+	for field `username` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.username)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.username)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__USERNAME)
+		(Environment Variables, DESTINATION__CREDENTIALS__USERNAME)
+		(Environment Variables, CREDENTIALS__USERNAME)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.username)
+		(Airflow Secrets TOML Provider, destination.credentials.username)
+		(Airflow Secrets TOML Provider, credentials.username)
+	for field `host` the following (config providers, keys) were tried in order:
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, WEATHER_DLT_POSTGRES__CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.destination.credentials.host)
+		(Airflow Secrets TOML Provider, weather_dlt_postgres.credentials.host)
+		(Environment Variables, DESTINATION__POSTGRES__CREDENTIALS__HOST)
+		(Environment Variables, DESTINATION__CREDENTIALS__HOST)
+		(Environment Variables, CREDENTIALS__HOST)
+		(Airflow Secrets TOML Provider, destination.postgres.credentials.host)
+		(Airflow Secrets TOML Provider, destination.credentials.host)
+		(Airflow Secrets TOML Provider, credentials.host)
+
+Provider `secrets.toml` loaded values from locations:
+	- /opt/airflow/.dlt/secrets.toml
+	- /home/airflow/.dlt/secrets.toml
+WARNING: provider `secrets.toml` is empty. Locations (i.e., files) are missing or empty.
+Provider `config.toml` loaded values from locations:
+	- /opt/airflow/.dlt/config.toml
+	- /home/airflow/.dlt/config.toml
+WARNING: provider `config.toml` is empty. Locations (i.e., files) are missing or empty.
+
+Learn more: https://dlthub.com/docs/general-usage/credentials/
+; 181)
+[2025-09-23T16:29:19.217+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-23T16:29:19.240+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check

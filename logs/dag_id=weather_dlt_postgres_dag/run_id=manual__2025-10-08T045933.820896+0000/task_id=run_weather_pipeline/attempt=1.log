@@ -1,0 +1,21 @@
+[2025-10-08T04:59:36.390+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-10-08T04:59:33.820896+00:00/task_id=run_weather_pipeline permission to 509
+[2025-10-08T04:59:36.587+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-10-08T04:59:33.820896+00:00/task_id=run_weather_pipeline permission to 509
+[2025-10-08T04:59:36.915+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-10-08T04:59:33.820896+00:00 [queued]>
+[2025-10-08T04:59:36.946+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-10-08T04:59:33.820896+00:00 [queued]>
+[2025-10-08T04:59:36.948+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 4
+[2025-10-08T04:59:36.997+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_pipeline> on 2025-10-08 04:59:33.820896+00:00
+[2025-10-08T04:59:37.008+0000] {standard_task_runner.py:57} INFO - Started process 377 to run task
+[2025-10-08T04:59:37.013+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'weather_dlt_postgres_dag', 'run_weather_pipeline', 'manual__2025-10-08T04:59:33.820896+00:00', '--job-id', '103', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpucn05u1k']
+[2025-10-08T04:59:37.017+0000] {standard_task_runner.py:85} INFO - Job 103: Subtask run_weather_pipeline
+[2025-10-08T04:59:37.563+0000] {logging_mixin.py:154} INFO - Changing /opt/airflow/logs/dag_id=weather_dlt_postgres_dag/run_id=manual__2025-10-08T04:59:33.820896+00:00/task_id=run_weather_pipeline permission to 509
+[2025-10-08T04:59:37.587+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_dlt_postgres_dag.run_weather_pipeline manual__2025-10-08T04:59:33.820896+00:00 [running]> on host 2bbf1e65b23f
+[2025-10-08T04:59:38.612+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='weather_dlt_postgres_dag' AIRFLOW_CTX_TASK_ID='run_weather_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-10-08T04:59:33.820896+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-08T04:59:33.820896+00:00'
+[2025-10-08T04:59:46.534+0000] {config_providers_context.py:156} WARNING - Airflow variable 'dlt_secrets_toml' was not found. This Airflow variable is a recommended place to hold the content of secrets.toml.If you do not use Airflow variables to hold dlt configuration or use variables with other names you can ignore this warning.
+[2025-10-08T05:01:00.772+0000] {logging_mixin.py:154} INFO - Pipeline weather_dlt_postgres load step completed in 0.61 seconds
+1 load package(s) were loaded to destination postgres and into dataset weather_data
+The postgres destination used postgresql://postgres:***@host.docker.internal:5432/weather_data location to store data
+Load package 1759899634.0532708 is LOADED and contains no failed jobs
+[2025-10-08T05:01:00.775+0000] {python.py:194} INFO - Done. Returned value was: None
+[2025-10-08T05:01:00.881+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=weather_dlt_postgres_dag, task_id=run_weather_pipeline, execution_date=20251008T045933, start_date=20251008T045936, end_date=20251008T050100
+[2025-10-08T05:01:00.980+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2025-10-08T05:01:01.263+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check

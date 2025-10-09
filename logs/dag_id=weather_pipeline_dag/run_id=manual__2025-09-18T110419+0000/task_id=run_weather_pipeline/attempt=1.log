@@ -1,0 +1,79 @@
+[2025-09-18T11:04:21.959+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_pipeline_dag/run_id=manual__2025-09-18T11:04:19+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-18T11:04:22.014+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_pipeline_dag/run_id=manual__2025-09-18T11:04:19+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-18T11:04:22.222+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline_dag.run_weather_pipeline manual__2025-09-18T11:04:19+00:00 [queued]>
+[2025-09-18T11:04:22.237+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline_dag.run_weather_pipeline manual__2025-09-18T11:04:19+00:00 [queued]>
+[2025-09-18T11:04:22.238+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2025-09-18T11:04:22.261+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): run_weather_pipeline> on 2025-09-18 11:04:19+00:00
+[2025-09-18T11:04:22.266+0000] {standard_task_runner.py:57} INFO - Started process 387 to run task
+[2025-09-18T11:04:22.269+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline_dag', 'run_weather_pipeline', 'manual__2025-09-18T11:04:19+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/weather_dag.py', '--cfg-path', '/tmp/tmpn6kd903e']
+[2025-09-18T11:04:22.273+0000] {standard_task_runner.py:85} INFO - Job 18: Subtask run_weather_pipeline
+[2025-09-18T11:04:22.343+0000] {logging_mixin.py:154} INFO - Changing /opt/***/logs/dag_id=weather_pipeline_dag/run_id=manual__2025-09-18T11:04:19+00:00/task_id=run_weather_pipeline permission to 509
+[2025-09-18T11:04:22.352+0000] {task_command.py:416} INFO - Running <TaskInstance: weather_pipeline_dag.run_weather_pipeline manual__2025-09-18T11:04:19+00:00 [running]> on host bb189f4f1883
+[2025-09-18T11:04:22.495+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_pipeline_dag' AIRFLOW_CTX_TASK_ID='run_weather_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-18T11:04:19+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-09-18T11:04:19+00:00'
+[2025-09-18T11:04:23.538+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_pipeline.py", line 5, in run_weather_pipeline
+    import dlt
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/__init__.py", line 29, in <module>
+    from dlt import sources
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/sources/__init__.py", line 3, in <module>
+    from dlt.extract import DltSource, DltResource, Incremental as incremental
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/__init__.py", line 1, in <module>
+    from dlt.extract.resource import DltResource, with_table_name, with_hints
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/resource.py", line 52, in <module>
+    from dlt.extract.utils import (
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/extract/utils.py", line 50, in <module>
+    from dlt.common.libs import pydantic
+  File "/home/airflow/.local/lib/python3.10/site-packages/dlt/common/libs/pydantic.py", line 63, in <module>
+    class ListModel(BaseModel, Generic[_TPydanticModel]):
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 184, in __new__
+    complete_model_class(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_model_construction.py", line 481, in complete_model_class
+    schema = cls.__get_pydantic_core_schema__(cls, handler)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/main.py", line 576, in __get_pydantic_core_schema__
+    return __handler(__source)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 706, in _generate_schema_inner
+    return self._model_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 525, in <dictcomp>
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 870, in _generate_md_field_schema
+    common_field = self._common_field_schema(name, field_info, decorators)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 923, in _common_field_schema
+    schema = self._apply_annotations(
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1592, in _apply_annotations
+    schema = get_inner_schema(source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 82, in __call__
+    schema = self._handler(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1682, in new_handler
+    schema = metadata_get_schema(source, get_inner_schema)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_std_types_schema.py", line 315, in __get_pydantic_core_schema__
+    items_schema = handler.generate_schema(self.item_source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_schema_generation_shared.py", line 96, in generate_schema
+    return self._generate_schema.generate_schema(__source_type)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 452, in generate_schema
+    schema = self._generate_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 684, in _generate_schema
+    schema = self._post_process_generated_schema(self._generate_schema_inner(obj))
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 711, in _generate_schema_inner
+    return self.match_type(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 770, in match_type
+    return self._unsubstituted_typevar_schema(obj)
+  File "/home/airflow/.local/lib/python3.10/site-packages/pydantic/_internal/_generate_schema.py", line 1446, in _unsubstituted_typevar_schema
+    raise NotImplementedError(
+NotImplementedError: Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults
+[2025-09-18T11:04:23.576+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_pipeline_dag, task_id=run_weather_pipeline, execution_date=20250918T110419, start_date=20250918T110422, end_date=20250918T110423
+[2025-09-18T11:04:28.182+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 18 for task run_weather_pipeline (Pydantic does not support mixing more than one of TypeVar bounds, constraints and defaults; 387)
+[2025-09-18T11:04:28.231+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2025-09-18T11:04:28.252+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
