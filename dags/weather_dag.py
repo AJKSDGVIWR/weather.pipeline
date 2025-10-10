@@ -29,7 +29,7 @@ with DAG(
     # -----------------------------
     # Task: Run weather pipeline
     # -----------------------------
-    def run_pipeline_task():
+    def run_pipeline_task(): 
         # Import here to avoid ItemTransform typing error during DAG parse
         from pipelines.weather_pipeline import run_weather_pipeline
         run_weather_pipeline()

@@ -22,7 +22,7 @@ def run_weather_pipeline():
     # -----------------------------
     @dlt.source  # type: ignore
     def weather_source():
-        @dlt.resource(  # type: ignore
+        @dlt.resource(  # type: ignore 
             write_disposition="merge",
             primary_key=["date", "city"],
             table_name="weather_data"
